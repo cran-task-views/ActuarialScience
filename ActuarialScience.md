@@ -3,7 +3,7 @@ name: ActuarialScience
 topic: Actuarial Science
 maintainer: Christophe Dutang, Vincent Goulet
 email: dutangc@gmail.com
-version: 2026-09-29
+version: 2026-10-18
 source: https://github.com/cran-task-views/ActuarialScience/
 ---
 
@@ -51,6 +51,12 @@ If you think that some package is missing from the list, please let us know, eit
 - `r pkg("LifeInsuranceContracts")` provides R6 classes to model traditional life insurance contracts like annuities, whole life insurances or endowments with (discretionary) profit participation. This package provides a framework to model such contracts in a very generic (cash-flow-based) way and includes modelling profit participation schemes, dynamic increases or more general contract layers, as well as contract changes.
 - `r pkg("MortCast")` provides a function `life.table` to compute survival/death probabilities.
 - `r pkg("lifepack")` calculates insurance reserves, premiums using advanced numerical methods in order to facilitate accurate financial projections.
+- `r pkg("tidyactuarial")` provides tidyverse-aligned tools for actuarial mathematics and life contingencies, including life tables, survival probabilities, actuarial present values of cash flows, life annuities, life insurance, premiums, reserves, multiple-life calculations and Monte Carlo simulations.
+- `r pkg("DetLifeInsurance")` implements methods for valuation of life insurance premiums and reserves (including variable-benefit and fractional coverage) and also contains functions for equivalent interest and discount rate calculation, present and future values of annuities, and loan amortization schedule.
+- `r pkg("mqriskR")` provides functions for actuarial risk modeling, including survival models, life annuities, multiple-decrement models, and mortality improvement projections.
+- `r pkg("expstudy")` allows to perform experience studies for life insurance portfolio. 
+- `r pkg("actLifer")` contains data and functions that can be used to make actuarial life tables.
+ 
 
 #### Mortality laws and prospective mortality models
 
@@ -117,6 +123,7 @@ A priori insurance pricing consists in fitting two models: one for claim frequen
 
 - `r pkg("tweedie")` allows an alternative approach to model the aggregate claim amount directly using a Tweedie model.
 - `r pkg("insurancerating")` helps actuaries to implement GLMs with all relevant steps needed to construct a risk premium from raw data. It provides a data driven strategy for the construction of insurance tariff classes.
+- `r pkg("ratingtables")` provides a lightweight, table-driven engine for executing insurance rating plans, including coverage-specific rating specifications, entity aggregation, and trace output for auditing. 
 
 More advanced statistical models can be found in the views `r view("Econometrics")` and `r view("MachineLearning")`. See also the view `r view("Spatial")` for analysis of spatial data.
 
@@ -130,6 +137,9 @@ More advanced statistical models can be found in the views `r view("Econometrics
 - `r pkg("ChainLadder", priority = "core")` provides various statistical methods and models which are typically used for the estimation of outstanding claims reserves in non-life insurance, including those to estimate the claims development result as required under Solvency II.
 - `r pkg("clmplus")` implements the chain ladder model under the reverse time framework introduced in Hiabu (2017) `r doi("10.1080/03461238.2016.1240709")` and extensions that add flexibility to the individual development factors modeling by allowing practitioners to set their own hazard rate model.
 - `r pkg("NetSimR")` provides functions that help model excess levels, capping and pure incurred but not reported claims (pure IBNR) and includes calculating pure IBNR exposure with lognormal and gamma distribution for reporting delay.
+- `r pkg("actuary")` provides modeling tools for Monte Carlo loss simulations (with customizable frequency / severity distributions), loss pattern fit and loss reserving. 
+- `r pkg("vitopack")` provides tools for chain-ladder triangles, constructing exposure columns from policy start/end dates.
+- `r pkg("ADLP")` implements a framework to combine multiple stochastic loss reserving models using Accident and Development period adjusted Linear Pools.
 
 #### Ruin theory
 
@@ -145,6 +155,7 @@ More advanced statistical models can be found in the views `r view("Econometrics
 
 - `r pkg("ReIns", priority = "core")` follows the book "Reinsurance: Actuarial and Statistical Aspects" and provides basic extreme value theory (EVT) estimators and graphical methods, EVT estimators and graphical methods adapted for censored and/or truncated data, Splicing of mixed Erlang distributions with EVT distributions, value-at-risk (VaR), conditional tail expectation (CTE) and excess-loss premium estimates.
 - `r pkg("ExtremeRisks")` provides a set of procedures for estimating risks related to extreme events via risk measures such as expectile, value-at-risk, etc.
+- `r pkg("actuary")` provides for Monte Carlo loss simulations in order to compute reinsurance losses for occurrence and aggregate layers with user-defined retentions, limits, and reinstatements.
 
 For a comprehensive review of extreme value analysis, see the view `r view("ExtremeValue")`.
 
@@ -163,6 +174,10 @@ For a comprehensive review of extreme value analysis, see the view `r view("Extr
 - `r pkg("actuaryr")` contains functions to easily refer to the first or last (working) day within a specific period relative to a base date to facilitate actuarial reporting and to compare results.
 - `r pkg("eiopaR")` provides EIOPA (European Insurance And Occupational Pensions Authority) risk-free rates.
 - `r pkg("actxps")` helps to prepare data, summarize results, and create reports via a dedicated S3 class *Actuarial Experience Studies*.
+- `r pkg("datey")` allows a standardised mapping of dates onto a discrete annual grid, together with exact date and duration arithmetic, which are typically used in life insurance and mortality modeling. 
+- `r pkg("spatialrisk")` provides computational building blocks for fixed-radius spatial aggregation, weighted circle-placement problems, hotspot detection, and polygon-based spatial summaries.
+- `r pkg("vitopack")` provides tools for loading multi-sheet 'xlsx'/'xlsb' files into a list of data frames and generating smooth RGB color palettes for charts and parsing Czech birth numbers into dates.
+
 
 
 #### Mortality databases
@@ -180,13 +195,18 @@ Mortality databases are generally provided by demography and/or statistical inst
 - `r github("dutangc/CASdatasets")` provides a large variety of actuarial datasets, originally for the book *Computational Actuarial Science with R*. Note that the package is not hosted on CRAN but on github, at [CNRS](http://dutangc.perso.math.cnrs.fr/RRepository/) and [UQAM](http://cas.uqam.ca/).
 - `r pkg("raw")` organizes several sets of publicly available data of interest to non-life actuaries.
 - `r pkg("insuranceData")` provides insurance datasets, which are often used in claims severity and claims frequency modelling. It helps testing new regression models in those problems, such as GLM, GLMM, HGLM, nonlinear mixed models.
-- `r pkg("actuar")` provides functions to facilitate the generation of random variates from various probability models commonly used in actuarial applications, such as discrete mixtures and compound models where both the frequency and the severity components can have a hierarchical structure. See the `"simulation"` package vignette.
-- An individual claims generator for claims reserving studies is provided by Wang & Wuethrich at `r github("JSchelldorfer/IndividualClaimsSimulator")`.
-- An individual claims history simulation machine for annual cashflows is provided by Gabrielli & Wuethrich at [IndividualClaimsHistory](https://people.math.ethz.ch/~wueth/simulation.html); see also `r github("kasaai/simulationmachine")`.
 - [Cellar](https://cellar.kasa.ai/) is a collection of community-curated open datasets for insurance analytics.
 - `r pkg("DDPM")` provides some insurance-related datasets, some already in `r github("dutangc/CASdatasets")`.
 - `r pkg("rIACI")` provides the Iberian Actuarial Climate Index and its components (temperature, precipitation, wind power, ...) to support climate change analysis and risk assessment.
 - `r pkg("xaci")` computes the Actuarial Climate Index (ACI) and its components (temperature, precipitation, drought, wind, sea level) from gridded climate data and tide gauge records. 
+- `r pkg("MORT")` provides convenience functions that read 'XML' formats from the SOAonline database called 'Mortality and Other Rate Tables' ['MORT'](https://mort.soa.org/).
+
+#### Actuarial simulation engines
+
+- `r pkg("actuar")` provides functions to facilitate the generation of random variates from various probability models commonly used in actuarial applications, such as discrete mixtures and compound models where both the frequency and the severity components can have a hierarchical structure. See the `"simulation"` package vignette.
+- An individual claims generator for claims reserving studies is provided by Wang & Wuethrich at `r github("JSchelldorfer/IndividualClaimsSimulator")`.
+- An individual claims history simulation machine for annual cashflows is provided by Gabrielli & Wuethrich at [IndividualClaimsHistory](https://people.math.ethz.ch/~wueth/simulation.html); see also `r github("kasaai/simulationmachine")`.
+- `r pkg("cascsim")` provides an open source insurance claim simulation engine which allows to generate individual insurance claims (open claims, reopened claims, incurred but not reported claims and future claims), to include claim data fitting functions to help set simulation assumptions. 
 
 #### Documentation and online courses
 
