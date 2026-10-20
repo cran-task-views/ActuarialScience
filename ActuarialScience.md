@@ -199,7 +199,7 @@ Mortality databases are generally provided by demography and/or statistical inst
 - `r pkg("DDPM")` provides some insurance-related datasets, some already in `r github("dutangc/CASdatasets")`.
 - `r pkg("rIACI")` provides the Iberian Actuarial Climate Index and its components (temperature, precipitation, wind power, ...) to support climate change analysis and risk assessment.
 - `r pkg("xaci")` computes the Actuarial Climate Index (ACI) and its components (temperature, precipitation, drought, wind, sea level) from gridded climate data and tide gauge records. 
-- `r pkg("MORT")` provides convenience functions that read 'XML' formats from the SOAonline database called 'Mortality and Other Rate Tables' ['MORT'](https://mort.soa.org/).
+- `r pkg("mortSOA")` provides convenience functions that read 'XML' formats from the SOAonline database called 'Mortality and Other Rate Tables' ([MORT](https://mort.soa.org/)).
 
 #### Actuarial simulation engines
 
